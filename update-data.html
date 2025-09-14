@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/main.css" />
+    <title>create your campagin</title>
+  </head>
+  <body>
+    <div class="container-sign">
+      <div class="close">
+        <a style="text-decoration: none; color: white" href="index.html">x</a>
+      </div>
+      <form action="index.html" class="update-campagin">
+        <div class="title">update Campaign</div>
+
+        <label for="title">Title</label>
+        <input type="text" name="title" id="title" />
+
+        <label for="description">Description</label>
+        <input type="text" name="description" id="description" />
+
+        <label for="goal">Goal</label>
+        <input type="number" name="goal" id="goal" />
+
+        <label for="deadline">Deadline</label>
+        <input type="date" name="deadline" id="deadline" />
+
+        <label for="image">Choose Image</label>
+        <input type="file" name="image" id="image" />
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <script src="/js/update-campagin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>

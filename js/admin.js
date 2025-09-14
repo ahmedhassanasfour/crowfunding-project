@@ -1,0 +1,191 @@
+let userButton = document.querySelector(".user");
+let campaginButton = document.querySelector(".campagin");
+let pledgeButton = document.querySelector(".pledge");
+let rightSideContent = document.querySelector(".right-side .content");
+let pType = document.querySelector("header.admin p");
+let arrUsers = [];
+let arrCampagins = [];
+let arrPledges = [];
+
+if (localStorage.getItem("usersAdmin")) {
+  arrUsers = JSON.parse(localStorage.getItem("usersAdmin"));
+}
+
+if (localStorage.getItem("campaginsAdmin")) {
+  arrCampagins = JSON.parse(localStorage.getItem("campaginsAdmin"));
+}
+
+if (localStorage.getItem("pledgesAdmin")) {
+  arrPledges = JSON.parse(localStorage.getItem("pledgesAdmin"));
+}
+
+// users in admin
+
+userButton.addEventListener("click", async () => {
+  let data = await fetch("http://localhost:3000/users");
+  let res = await data.json();
+
+  //   set data from fetch in seprator arr
+
+  arrUsers = [...res];
+
+  //   set data from arr in localstorage
+  localStorage.setItem("usersAdmin", JSON.stringify(arrUsers));
+
+  //   show data
+
+  showUsers();
+});
+
+function showUsers() {
+  let table = "";
+  pType.innerHTML = "users";
+  arrUsers.forEach((element) => {
+    table += `
+             <div class="box">
+            <div><h4 class="name">${element.name}</h4></div>
+            <p class="role">role : ${element.role}</p>
+            <p class="isActive">active : ${element.isActive}</p>
+            <div class="buttons">
+              <button class="active">active</button>
+              <button class="notActive">ban</button>
+              ${
+                element.role === "admin"
+                  ? `<button class="admin">make not admin</button>`
+                  : `<button class="notAdmin">make admin</button>`
+              }
+            </div>
+          </div>
+          `;
+  });
+  rightSideContent.innerHTML = table;
+}
+
+document.addEventListener("click", async (e) => {
+  if (
+    e.target.classList.contains("active") ||
+    e.target.classList.contains("notActive")
+  ) {
+    let box = e.target.closest(".box");
+    let nameTarget = box.querySelector(".name").textContent;
+
+    let users = arrUsers.find((user) => user.name === nameTarget);
+    let newStatus = e.target.classList.contains("active");
+
+    await fetch(`http://localhost:3000/users/${users.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        isActive: newStatus,
+      }),
+    });
+  }
+});
+
+document.addEventListener("click", async (e) => {
+  if (
+    e.target.classList.contains("admin") ||
+    e.target.classList.contains("notAdmin")
+  ) {
+    let box = e.target.closest(".box");
+    let currentUser = box.querySelector(".name").textContent;
+
+    let user = arrUsers.find((u) => u.name === currentUser);
+
+    let newRole = user.role === "admin" ? "user" : "admin";
+
+    await fetch(`http://localhost:3000/users/${user.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role: newRole }),
+    });
+
+    user.role = newRole;
+
+    e.target.className = user.role === "admin" ? "admin" : "notAdmin";
+  }
+});
+
+// campaigns in admin
+
+campaginButton.addEventListener("click", async () => {
+  let data = await fetch("http://localhost:3000/campaigns");
+  let res = await data.json();
+
+  arrCampagins = [...res];
+
+  localStorage.setItem("campaginsAdmin", JSON.stringify(arrCampagins));
+
+  showCampagins();
+});
+
+function showCampagins() {
+  let table = "";
+  pType.innerHTML = "campagins";
+  arrCampagins.forEach((element) => {
+    table += `
+                <div class="box">
+            <div><h4 class="name">${element.title}</h4></div>
+            <p class="role">dead-line : ${element.deadline}</p>
+            <p class="isApproved">isApproved : ${element.isApproved}</p>
+            <div class="buttons">
+              <button class="approve">true</button>
+              <button class="notApprove">false</button>
+            </div>
+          </div>
+  `;
+
+    rightSideContent.innerHTML = table;
+  });
+}
+
+document.addEventListener("click", async (e) => {
+  if (
+    e.target.classList.contains("approve") ||
+    e.target.classList.contains("notApprove")
+  ) {
+    let box = e.target.closest(".box");
+    let currentTitle = box.querySelector(".name").textContent;
+    let campaign = arrCampagins.find((c) => c.title === currentTitle);
+
+    let newStatus = e.target.classList.contains("approve");
+
+    await fetch(`http://localhost:3000/campaigns/${campaign.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        isApproved: newStatus,
+      }),
+    });
+
+    campaign.isApproved = newStatus;
+
+    box.querySelector(".isApproved").textContent = `isApproved : ${newStatus}`;
+  }
+});
+
+// pledges in admin
+
+pledgeButton.addEventListener("click", async () => {
+  let data = await fetch("http://localhost:3000/pledges");
+  let res = await data.json();
+
+  console.log(res);
+  arrPledges = [...res];
+
+  localStorage.setItem("pledgeAdmin", JSON.stringify(arrPledges));
+
+  let table = "";
+  pType.innerHTML = "pledges";
+  arrPledges.forEach((element) => {
+    table += `
+                <div class="box">
+            <div><h4 class="id">${element.id}</h4></div>
+            <div><h4 class="name">name : ${element.name}</h4></div>
+            <p class="role">campagin : ${element.campaginId}</p>
+            <p class="role">amountOfPledge : ${element.amountOfPledge}</p>
+          </div>
+  `;
+  });
+  rightSideContent.innerHTML = table;
+});
