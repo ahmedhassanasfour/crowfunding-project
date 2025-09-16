@@ -3,34 +3,20 @@ let campaginButton = document.querySelector(".campagin");
 let pledgeButton = document.querySelector(".pledge");
 let rightSideContent = document.querySelector(".right-side .content");
 let pType = document.querySelector("header.admin p");
+let user = JSON.parse(localStorage.getItem("user"));
 let arrUsers = [];
 let arrCampagins = [];
 let arrPledges = [];
 
-if (localStorage.getItem("usersAdmin")) {
-  arrUsers = JSON.parse(localStorage.getItem("usersAdmin"));
-}
-
-if (localStorage.getItem("campaginsAdmin")) {
-  arrCampagins = JSON.parse(localStorage.getItem("campaginsAdmin"));
-}
-
-if (localStorage.getItem("pledgesAdmin")) {
-  arrPledges = JSON.parse(localStorage.getItem("pledgesAdmin"));
-}
-
 // users in admin
 
 userButton.addEventListener("click", async () => {
-  let data = await fetch("http://localhost:3000/users");
+  let data = await fetch("/users");
   let res = await data.json();
 
   //   set data from fetch in seprator arr
 
   arrUsers = [...res];
-
-  //   set data from arr in localstorage
-  localStorage.setItem("usersAdmin", JSON.stringify(arrUsers));
 
   //   show data
 
@@ -39,9 +25,33 @@ userButton.addEventListener("click", async () => {
 
 function showUsers() {
   let table = "";
-  pType.innerHTML = "users";
-  arrUsers.forEach((element) => {
-    table += `
+  if (user.role === "admin") {
+    pType.innerHTML = "users";
+    arrUsers.forEach((element) => {
+      table += `
+             <div class="box">
+            <div><h4 class="name">${element.name}</h4></div>
+            <p class="role">role : ${element.role}</p>
+            <p class="isActive">active : ${element.isActive}</p>
+            <div class="buttons">
+              <button class="active">active</button>
+              <button class="notActive">ban</button>
+            </div>
+          </div>
+          `;
+    });
+  } else if (user.role === "superAdmin") {
+    arrUsers.forEach((element) => {
+      if (element.role === "superAdmin") {
+        table += `
+             <div class="box">
+            <div><h4 class="name">${element.name}</h4></div>
+            <p class="role">role : ${element.role}</p>
+            <p class="isActive">active : ${element.isActive}</p>
+          </div>
+          `;
+      } else {
+        table += `
              <div class="box">
             <div><h4 class="name">${element.name}</h4></div>
             <p class="role">role : ${element.role}</p>
@@ -57,7 +67,9 @@ function showUsers() {
             </div>
           </div>
           `;
-  });
+      }
+    });
+  }
   rightSideContent.innerHTML = table;
 }
 
@@ -72,13 +84,17 @@ document.addEventListener("click", async (e) => {
     let users = arrUsers.find((user) => user.name === nameTarget);
     let newStatus = e.target.classList.contains("active");
 
-    await fetch(`http://localhost:3000/users/${users.id}`, {
+    await fetch(`/users/${users.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         isActive: newStatus,
       }),
     });
+
+    users.isActive = newStatus;
+
+    box.querySelector(".isActive").textContent = `active : ${newStatus}`;
   }
 });
 
@@ -94,7 +110,7 @@ document.addEventListener("click", async (e) => {
 
     let newRole = user.role === "admin" ? "user" : "admin";
 
-    await fetch(`http://localhost:3000/users/${user.id}`, {
+    await fetch(`/users/${user.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ role: newRole }),
@@ -103,18 +119,20 @@ document.addEventListener("click", async (e) => {
     user.role = newRole;
 
     e.target.className = user.role === "admin" ? "admin" : "notAdmin";
+
+    box.querySelector(".role").textContent = `role : ${newRole}`;
+
+    showUsers();
   }
 });
 
 // campaigns in admin
 
 campaginButton.addEventListener("click", async () => {
-  let data = await fetch("http://localhost:3000/campaigns");
+  let data = await fetch("/campaigns");
   let res = await data.json();
 
   arrCampagins = [...res];
-
-  localStorage.setItem("campaginsAdmin", JSON.stringify(arrCampagins));
 
   showCampagins();
 });
@@ -134,9 +152,8 @@ function showCampagins() {
             </div>
           </div>
   `;
-
-    rightSideContent.innerHTML = table;
   });
+  rightSideContent.innerHTML = table;
 }
 
 document.addEventListener("click", async (e) => {
@@ -150,7 +167,7 @@ document.addEventListener("click", async (e) => {
 
     let newStatus = e.target.classList.contains("approve");
 
-    await fetch(`http://localhost:3000/campaigns/${campaign.id}`, {
+    await fetch(`/campaigns/${campaign.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -167,13 +184,12 @@ document.addEventListener("click", async (e) => {
 // pledges in admin
 
 pledgeButton.addEventListener("click", async () => {
-  let data = await fetch("http://localhost:3000/pledges");
+  let data = await fetch("/pledges");
   let res = await data.json();
 
-  console.log(res);
   arrPledges = [...res];
 
-  localStorage.setItem("pledgeAdmin", JSON.stringify(arrPledges));
+  // localStorage.setItem("pledgeAdmin", JSON.stringify(arrPledges));
 
   let table = "";
   pType.innerHTML = "pledges";

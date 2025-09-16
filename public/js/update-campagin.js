@@ -20,7 +20,7 @@ if (localStorage.getItem("campaginUpdate")) {
 }
 
 (async () => {
-  let data = await fetch(`http://localhost:3000/campaigns`);
+  let data = await fetch(`/campaigns`);
   let res = await data.json();
 
   let a = res.find((e) => e.id == id);
@@ -37,7 +37,7 @@ if (localStorage.getItem("campaginUpdate")) {
     pledgeAmount: a.pledgeAmount,
   };
 
-  console.log(newObj);
+  // console.log(newObj);
 
   localStorage.setItem("campaginUpdate", JSON.stringify(newObj));
 
@@ -57,7 +57,7 @@ updateCampagin.addEventListener("submit", async (event) => {
 
   let deadline = document.querySelector("#deadline").value;
 
-  await fetch(`http://localhost:3000/campaigns/${newObj.id}`, {
+  await fetch(`/campaigns/${newObj.id}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -72,5 +72,19 @@ updateCampagin.addEventListener("submit", async (event) => {
     }),
   });
 
+  let data = await fetch(`/pledges`);
+  let res = await data.json();
+
+  let pledges = res.filter((p) => p.campaginId == newObj.id);
+
+  for (let pledge of pledges) {
+    await fetch(`/pledges/${pledge.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        titleOfCampagin: title,
+      }),
+    });
+  }
   window.location.href = "index.html";
 });

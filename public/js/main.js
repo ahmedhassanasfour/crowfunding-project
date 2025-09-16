@@ -4,16 +4,12 @@ let header = document.querySelector(".header");
 let headOfSectionCampagin = document.querySelector(".title-of-userCampagin");
 let arrData = [];
 
-if (localStorage.getItem("data")) {
-  arrData = JSON.parse(localStorage.getItem("data"));
-}
-
 (async () => {
-  let data = await fetch("http://localhost:3000/campaigns");
+  let data = await fetch("/campaigns");
   let res = await data.json();
 
   arrData = [...res];
-  localStorage.setItem("data", JSON.stringify(arrData));
+  // localStorage.setItem("data", JSON.stringify(arrData));
 
   //   show data in container
   showData();
@@ -67,13 +63,11 @@ if (!userAccount) {
       <a href="sign-up.html" class="sign-up">sign up</a>
     </div>
   `;
-} else if (userAccount.role === "admin") {
+} else if (userAccount.role === "admin" || userAccount.role === "superAdmin") {
   header.innerHTML = `
     <div class="logo">crowfunding</div>
     <div class="search" ><input type="text"/></div>
     <div class="log">
-     <a href="Pledge.html" class="pledge">pledge</a>
-    <a href="campagin.html" class="campaign">campaign</a>
     <a href="admin.html" class="admin">Dashboard</a>
       <a href="#" class="log-out">log out</a>
     </div>
@@ -151,45 +145,53 @@ function searchData(value) {
 
 let tableDataUser = "";
 
-console.log(arrData);
+(async () => {
+  let data = await fetch("/campaigns");
+  let res = await data.json();
 
-if (userAccount) {
-  headOfSectionCampagin.innerHTML = `Your Campagin`;
-  arrData.forEach((data) => {
-    if (data.creatorId === userAccount.id) {
-      if (true) {
+  arrData = [...res];
+
+  let tableDataUser = "";
+  arrData = [...res];
+
+  if (userAccount) {
+    headOfSectionCampagin.innerHTML = `Your Campaign`;
+
+    arrData.forEach((data) => {
+      if (data.creatorId === userAccount.id) {
         tableDataUser += `
-                  <div class="box">
-              <img src="${data.image}"  alt="${data.title}" />
-              <div class="content">
-                <h3>${data.title}</h3>
-                <p class="description-box">${data.description}</p>
-                 <div class="details">
-                 <p class="end-date">end: ${data.deadline}</p>
-                  <p class="pledge">total: ${data.pledgeAmount}</p>
+          <div class="box">
+            <img src="${data.image}" alt="${data.title}" />
+            <div class="content">
+              <h3>${data.title}</h3>
+              <p class="description-box">${data.description}</p>
+              <div class="details">
+                <p class="end-date">end: ${data.deadline}</p>
+                <p class="pledge">total: ${data.pledgeAmount}</p>
                 <p class="goals">goal: ${data.goal}</p>
-                </div>
+              </div>
               <div class="prog">
-                    <span style="width:${
-                      (data.pledgeAmount / data.goal) * 100
-                    }%"></span>
+                <span style="width:${
+                  (data.pledgeAmount / data.goal) * 100
+                }%"></span>
               </div>
               <div class="buttons">
-                <button class="details-btn" type="button" data-id="${
-                  data.id
-                }">show details</button>
-                <button class="update-btn" type="button" data-id="${
-                  data.id
-                }">update data</button>
-                </div>
-                </div>
-                `;
+                <button class="details-btn" type="button" data-id="${data.id}">
+                  show details
+                </button>
+                <button class="update-btn" type="button" data-id="${data.id}">
+                  update data
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
       }
-    }
-  });
+    });
 
-  userDataContainer.innerHTML = tableDataUser;
-}
+    userDataContainer.innerHTML = tableDataUser;
+  }
+})();
 
 document.addEventListener("click", (e) => {
   if (e.target.classList.contains("update-btn")) {

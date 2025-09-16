@@ -7,7 +7,7 @@
 
 /* variables */
 
-/* :root {
+ :root {
     --primary-color: #e53636;
     --hover-color: #c62828;
     --secondary-color: #ff6b6b;
@@ -19,22 +19,22 @@
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     --radius: 8px;
     --transition: 0.3s ease-in-out;
-} */
+} 
 
 
-:root {
-  --primary-color: #324A5F;      /* اللون الأساسي للأزرار والعناصر المهمة */
-  --hover-color: #1B2A41;        /* لون الهوفر */
-  --border-color: #0c1821;   /* حدود الكروت والفواصل */
-  --primary-text: #CCC9DC;       /* النصوص الأساسية */
-  --secondary-text: #9999aa;     /* نصوص ثانوية */
-  --white: #f5f5f5;              /* أبيض فاتح شوية للنصوص فوق الغامق */
-  --background-color: #000000;   /* خلفية أساسية */
-  --card-bg: #0C1821;            /* خلفية البوكسات والكروت */
+/* :root {
+  --primary-color: #324A5F;      
+  --hover-color: #1B2A41;        
+  --border-color: #0c1821;   
+  --primary-text: #CCC9DC;       
+  --secondary-text: #9999aa;     
+  --white: #f5f5f5;             
+  --background-color: #000000; 
+  --card-bg: #0C1821;            
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   --radius: 8px;
   --transition: 0.3s ease-in-out;
-}
+} */
 
 
 /* font-family */
@@ -82,7 +82,7 @@ header.admin {
     padding: 20px 30px;
     background-color: var(--card-bg);
     box-shadow: var(--shadow);
-    border-bottom: 1px solid var(--primary-color);
+    border-bottom: 1px solid var(--bg-light);
 }
 
 
@@ -93,6 +93,10 @@ header.admin {
     }
 }
 
+
+header.admin {
+    color: var(--hover-color);
+}
 
 
 header.admin p {
@@ -132,10 +136,9 @@ main.container-admin {
 
 .left-side {
     width: 280px;
-    background-color: var(--card-bg);
-    border-right: 1px solid var(--primary-color);
+    background-color: var(--white);
+    border-right: 1px solid var(--bg-light);
     box-shadow: var(--shadow);
-    /* padding: 20px 0; */
     position: sticky;
     top: 0;
     height: 100vh;
@@ -155,13 +158,13 @@ main.container-admin {
 
 .left-side ul li {
     padding: 15px 25px;
-    border-bottom: 1px solid var(--primary-color);
+    border-bottom: 1px solid #ddd;
     transition: var(--transition);
     cursor: pointer;
 }
 
 .left-side ul li:hover {
-    background-color: var(--hover-color);
+    background-color: var(--bg-light);
 }
 
 .left-side ul li a {
@@ -174,7 +177,7 @@ main.container-admin {
 }
 
 .left-side ul li:hover a {
-    color:#fff;
+    color: var(--hover-color);
 }
 
 
@@ -287,7 +290,7 @@ form  input{
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 5px;
 }
 
@@ -386,7 +389,7 @@ form  input{
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--secondary-text);
     border-radius: 5px;
 }
 
@@ -472,7 +475,7 @@ header.header {
 
 
 header .logo {
-      color:#ffcc00;
+      color:var(--primary-color);
     font-size: 26px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -487,7 +490,7 @@ header .logo::after {
     bottom: -5px;
     width: 100%;
     height: 2px;
-    background-color:#ffcc00;
+    background-color:var(--primary-color);
     border-radius: 2px;
 }
 
@@ -509,7 +512,7 @@ header .search input {
     padding: 10px 20px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+    box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.05);
     caret-color: var(--primary-color);
     transition: 0.2s ease-in-out;
     font-size: 16px;
@@ -608,7 +611,7 @@ header .log a:hover {
      /* background-color: #ffffff; */
      color: var(--primary-text);
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     padding: 20px;
     border: 1px solid var(--border-color);
     background-color: var(--card-bg);
@@ -667,7 +670,7 @@ header .log a:hover {
 }
 
 .all-data .container .box .prog {
-    background-color: var(--primary-color);
+    background-color:#ddd;
     width: 100%;
     height: 8px;
     border-radius: 5px;
@@ -676,7 +679,7 @@ header .log a:hover {
 }
 
 .all-data .container .box .prog span {
-    background-color:#ffcc00;
+    background-color:var(--primary-color);
     display: block;
     height: 100%;
     width: 0;
@@ -707,8 +710,7 @@ header .log a:hover {
 .timeline {
     padding-top: 50px;
     padding-bottom: 50px;
-    /* background-color: #eee; */
-    background-color: var(--hover-color);
+    background-color: #eee;
 }
 
 .timeline .container .time-box {
@@ -769,8 +771,8 @@ header .log a:hover {
 
 .timeline .container .time-box .right,
 .timeline .container .time-box .left {
-    /* background-color: #fff; */
-    background-color: var(--card-bg);
+    background-color: #fff;
+    /* background-color: var(--card-bg); */
     padding: 15px;
     border-radius:6px;
     flex-basis: 100%;
@@ -797,8 +799,8 @@ header .log a:hover {
     left: 49%;
     top: 19%;
     transform: translate(5%, -50%);
-    /* background-color: #fff; */
-    background-color: var(--card-bg);
+    background-color: #fff;
+    /* background-color: var(--card-bg); */
     border: 3px solid var(--primary-color);
 }
 
@@ -810,10 +812,10 @@ header .log a:hover {
     border-radius: 50%;
     position: absolute;
     left: 49%;
-    top: 61%;
+    top: 75%;
     transform: translate(5%, -50%);
-    /* background-color: #fff; */
-    background-color: var(--card-bg);
+    background-color: #fff;
+    /* background-color: var(--card-bg); */
     border: 3px solid var(--primary-color);
 }
 
@@ -840,7 +842,7 @@ header .log a:hover {
         content: "";
         border-style: solid;
         border-width: 10px;
-        border-color: transparent transparent transparent var(--card-bg);
+        border-color: transparent transparent transparent #fff;
         height: 0;
         width: 0;
         position: absolute;
@@ -852,7 +854,7 @@ header .log a:hover {
         content: "";
         border-style: solid;
         border-width: 10px;
-        border-color: transparent var(--card-bg) transparent transparent;
+        border-color: transparent #fff transparent transparent;
         height: 0;
         width: 0;
         position: absolute;
@@ -896,8 +898,8 @@ header .log a:hover {
 }
 
 .user-data .container .box {
-    /* background-color: #ffffff; */
-    background-color: var(--card-bg);
+    background-color: #ffffff;
+    /* background-color: var(--card-bg); */
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     display: flex;
@@ -936,7 +938,7 @@ header .log a:hover {
 
 
 .user-data .container .box .prog {
-    background-color: var(--primary-color);
+    background-color: #ddd;
     width: 100%;
     height: 8px;
     margin-bottom: 20px;    
@@ -945,7 +947,8 @@ header .log a:hover {
 }
 
 .user-data .container .box .prog span {
-    background-color:#ffcc00;
+    /* background-color:#ffcc00; */
+    background-color: var(--primary-color);
     display: block;
     width: 0;
     height: 100%;
@@ -1091,9 +1094,9 @@ header .log a:hover {
     align-items: center;
     justify-content: space-around;
     padding: 20px 30px;
-    border-bottom: 1px solid rgba(119, 119, 119, 0.5);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
     background-color: transparent;
-    box-shadow: 0 2px 8px rgba(228, 228, 228, 0.03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 @media (max-width:720px) {
@@ -1105,7 +1108,7 @@ header .log a:hover {
 
 
 .header-all-campagin-page .name {
-    color:#ffcc00;
+    color:var(--primary-color);
     font-size: 26px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -1143,9 +1146,9 @@ header .log a:hover {
     gap: 50px;
     background-color: var(--card-bg);
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-    padding: 20px;
-    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    border: 1px solid var(--bg-light);
 }
 
 @media (max-width:920px) {
@@ -1187,9 +1190,9 @@ header .log a:hover {
     width: 70vw;
     background-color: var(--card-bg);
     border-radius: 5px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.1);
     padding: 20px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--bg-light);
 
 }
 
@@ -1226,7 +1229,7 @@ header .log a:hover {
 }
 
 .data-of-campagin .content .prog {
-    background-color: var(--primary-color);
+    background-color: #ddd;
     width: 100%;
     height: 20px;
     border-radius: 5px;
@@ -1235,10 +1238,10 @@ header .log a:hover {
 }
 
 .data-of-campagin .content .prog span {
-    background-color:#ffcc00;
+    background-color:var(--primary-color);
     display: block;
     height: 100%;
-    width: 50%;
+    width: 0;
     border-radius: 5px;
     transition: width 0.3s ease;
 }
@@ -1252,7 +1255,7 @@ header .log a:hover {
 .footer {
     padding-top: 60px;
     padding-bottom: 60px;
-    background-color: var(--hover-color);
+    background-color: #e2e2e2;
 }
 
 .footer .content {
@@ -1262,7 +1265,7 @@ header .log a:hover {
 }
 
 .footer .content .logo {
-          color:#ffcc00;
+          color:var(--primary-color);
     font-size: 26px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -1276,8 +1279,8 @@ header .log a:hover {
 .footer .content h2 {
     font-weight: normal;
     text-transform: uppercase;
-    font-size: 25px;
-    border-bottom: 1px solid white;
+    font-size: 28px;
+    border-bottom: 3px solid white;
     width: fit-content;
     padding: 20px;
     margin: 20px auto;
@@ -1285,6 +1288,7 @@ header .log a:hover {
 
 .footer .content .links i{
     padding: 10px 15px;
+    font-size: 24px;
 }
 
 .footer .content .copyright {
@@ -1293,7 +1297,7 @@ header .log a:hover {
 }
 
 .footer .content .copyright span {
-    color:#ffcc00;
+    color:var(--primary-color);
     font-weight: bold;
 }
 /* end footer */

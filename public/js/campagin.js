@@ -27,7 +27,7 @@ campagin.addEventListener("submit", async (event) => {
     return;
   }
 
-  await fetch("http://localhost:3000/campaigns", {
+  await fetch("/campaigns", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -41,4 +41,6 @@ campagin.addEventListener("submit", async (event) => {
       pledgeAmount: 0,
     }),
   });
+
+  location.href = "index.html";
 });

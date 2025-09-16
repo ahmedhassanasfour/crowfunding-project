@@ -11,7 +11,7 @@ login.addEventListener("submit", async (event) => {
   let email = document.querySelector("#email").value;
   let password = document.querySelector("#pass").value;
 
-  let data = await fetch("http://localhost:3000/login", {
+  let data = await fetch("/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

@@ -12,7 +12,7 @@ signUp.addEventListener("submit", async (event) => {
   let password = document.querySelector("#pass").value;
   let email = document.querySelector("#email").value;
 
-  let res = await fetch("http://localhost:3000/register", {
+  let res = await fetch("/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -36,5 +36,6 @@ signUp.addEventListener("submit", async (event) => {
       text: "Registration is successful",
       icon: "success",
     });
+    location.href = "sign-in.html";
   }
 });

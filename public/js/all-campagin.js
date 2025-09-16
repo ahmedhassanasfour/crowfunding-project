@@ -29,9 +29,15 @@ document.addEventListener("click", (e) => {
 
 let arrData = [];
 
-if (localStorage.getItem("data")) {
-  arrData = JSON.parse(localStorage.getItem("data"));
-}
+(async () => {
+  let data = await fetch("/campaigns");
+  let res = await data.json();
+
+  arrData = [...res];
+
+  //   show data in container
+  showData();
+})();
 
 showData();
 
