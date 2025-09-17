@@ -10,25 +10,26 @@ let arrPledges = [];
 
 // users in admin
 
-userButton.addEventListener("click", async () => {
-  let data = await fetch("/users");
-  let res = await data.json();
+if (user.role === "admin" || user.role === "superAdmin") {
+  userButton.addEventListener("click", async () => {
+    let data = await fetch("/users");
+    let res = await data.json();
 
-  //   set data from fetch in seprator arr
+    //   set data from fetch in seprator arr
 
-  arrUsers = [...res];
+    arrUsers = [...res];
 
-  //   show data
+    //   show data
 
-  showUsers();
-});
+    showUsers();
+  });
 
-function showUsers() {
-  let table = "";
-  if (user.role === "admin") {
-    pType.innerHTML = "users";
-    arrUsers.forEach((element) => {
-      table += `
+  function showUsers() {
+    let table = "";
+    if (user.role === "admin") {
+      pType.innerHTML = "users";
+      arrUsers.forEach((element) => {
+        table += `
              <div class="box">
             <div><h4 class="name">${element.name}</h4></div>
             <p class="role">role : ${element.role}</p>
@@ -39,19 +40,19 @@ function showUsers() {
             </div>
           </div>
           `;
-    });
-  } else if (user.role === "superAdmin") {
-    arrUsers.forEach((element) => {
-      if (element.role === "superAdmin") {
-        table += `
+      });
+    } else if (user.role === "superAdmin") {
+      arrUsers.forEach((element) => {
+        if (element.role === "superAdmin") {
+          table += `
              <div class="box">
             <div><h4 class="name">${element.name}</h4></div>
             <p class="role">role : ${element.role}</p>
             <p class="isActive">active : ${element.isActive}</p>
           </div>
           `;
-      } else {
-        table += `
+        } else {
+          table += `
              <div class="box">
             <div><h4 class="name">${element.name}</h4></div>
             <p class="role">role : ${element.role}</p>
@@ -67,81 +68,81 @@ function showUsers() {
             </div>
           </div>
           `;
-      }
-    });
+        }
+      });
+    }
+    rightSideContent.innerHTML = table;
   }
-  rightSideContent.innerHTML = table;
-}
 
-document.addEventListener("click", async (e) => {
-  if (
-    e.target.classList.contains("active") ||
-    e.target.classList.contains("notActive")
-  ) {
-    let box = e.target.closest(".box");
-    let nameTarget = box.querySelector(".name").textContent;
+  document.addEventListener("click", async (e) => {
+    if (
+      e.target.classList.contains("active") ||
+      e.target.classList.contains("notActive")
+    ) {
+      let box = e.target.closest(".box");
+      let nameTarget = box.querySelector(".name").textContent;
 
-    let users = arrUsers.find((user) => user.name === nameTarget);
-    let newStatus = e.target.classList.contains("active");
+      let users = arrUsers.find((user) => user.name === nameTarget);
+      let newStatus = e.target.classList.contains("active");
 
-    await fetch(`/users/${users.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        isActive: newStatus,
-      }),
-    });
+      await fetch(`/users/${users.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          isActive: newStatus,
+        }),
+      });
 
-    users.isActive = newStatus;
+      users.isActive = newStatus;
 
-    box.querySelector(".isActive").textContent = `active : ${newStatus}`;
-  }
-});
+      box.querySelector(".isActive").textContent = `active : ${newStatus}`;
+    }
+  });
 
-document.addEventListener("click", async (e) => {
-  if (
-    e.target.classList.contains("admin") ||
-    e.target.classList.contains("notAdmin")
-  ) {
-    let box = e.target.closest(".box");
-    let currentUser = box.querySelector(".name").textContent;
+  document.addEventListener("click", async (e) => {
+    if (
+      e.target.classList.contains("admin") ||
+      e.target.classList.contains("notAdmin")
+    ) {
+      let box = e.target.closest(".box");
+      let currentUser = box.querySelector(".name").textContent;
 
-    let user = arrUsers.find((u) => u.name === currentUser);
+      let user = arrUsers.find((u) => u.name === currentUser);
 
-    let newRole = user.role === "admin" ? "user" : "admin";
+      let newRole = user.role === "admin" ? "user" : "admin";
 
-    await fetch(`/users/${user.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ role: newRole }),
-    });
+      await fetch(`/users/${user.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role: newRole }),
+      });
 
-    user.role = newRole;
+      user.role = newRole;
 
-    e.target.className = user.role === "admin" ? "admin" : "notAdmin";
+      e.target.className = user.role === "admin" ? "admin" : "notAdmin";
 
-    box.querySelector(".role").textContent = `role : ${newRole}`;
+      box.querySelector(".role").textContent = `role : ${newRole}`;
 
-    showUsers();
-  }
-});
+      showUsers();
+    }
+  });
 
-// campaigns in admin
+  // campaigns in admin
 
-campaginButton.addEventListener("click", async () => {
-  let data = await fetch("/campaigns");
-  let res = await data.json();
+  campaginButton.addEventListener("click", async () => {
+    let data = await fetch("/campaigns");
+    let res = await data.json();
 
-  arrCampagins = [...res];
+    arrCampagins = [...res];
 
-  showCampagins();
-});
+    showCampagins();
+  });
 
-function showCampagins() {
-  let table = "";
-  pType.innerHTML = "campagins";
-  arrCampagins.forEach((element) => {
-    table += `
+  function showCampagins() {
+    let table = "";
+    pType.innerHTML = "campagins";
+    arrCampagins.forEach((element) => {
+      table += `
                 <div class="box">
             <div><h4 class="name">${element.title}</h4></div>
             <p class="role">dead-line : ${element.deadline}</p>
@@ -152,49 +153,51 @@ function showCampagins() {
             </div>
           </div>
   `;
-  });
-  rightSideContent.innerHTML = table;
-}
-
-document.addEventListener("click", async (e) => {
-  if (
-    e.target.classList.contains("approve") ||
-    e.target.classList.contains("notApprove")
-  ) {
-    let box = e.target.closest(".box");
-    let currentTitle = box.querySelector(".name").textContent;
-    let campaign = arrCampagins.find((c) => c.title === currentTitle);
-
-    let newStatus = e.target.classList.contains("approve");
-
-    await fetch(`/campaigns/${campaign.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        isApproved: newStatus,
-      }),
     });
-
-    campaign.isApproved = newStatus;
-
-    box.querySelector(".isApproved").textContent = `isApproved : ${newStatus}`;
+    rightSideContent.innerHTML = table;
   }
-});
 
-// pledges in admin
+  document.addEventListener("click", async (e) => {
+    if (
+      e.target.classList.contains("approve") ||
+      e.target.classList.contains("notApprove")
+    ) {
+      let box = e.target.closest(".box");
+      let currentTitle = box.querySelector(".name").textContent;
+      let campaign = arrCampagins.find((c) => c.title === currentTitle);
 
-pledgeButton.addEventListener("click", async () => {
-  let data = await fetch("/pledges");
-  let res = await data.json();
+      let newStatus = e.target.classList.contains("approve");
 
-  arrPledges = [...res];
+      await fetch(`/campaigns/${campaign.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          isApproved: newStatus,
+        }),
+      });
 
-  // localStorage.setItem("pledgeAdmin", JSON.stringify(arrPledges));
+      campaign.isApproved = newStatus;
 
-  let table = "";
-  pType.innerHTML = "pledges";
-  arrPledges.forEach((element) => {
-    table += `
+      box.querySelector(
+        ".isApproved",
+      ).textContent = `isApproved : ${newStatus}`;
+    }
+  });
+
+  // pledges in admin
+
+  pledgeButton.addEventListener("click", async () => {
+    let data = await fetch("/pledges");
+    let res = await data.json();
+
+    arrPledges = [...res];
+
+    // localStorage.setItem("pledgeAdmin", JSON.stringify(arrPledges));
+
+    let table = "";
+    pType.innerHTML = "pledges";
+    arrPledges.forEach((element) => {
+      table += `
                 <div class="box">
             <div><h4 class="id">${element.id}</h4></div>
             <div><h4 class="name">name : ${element.name}</h4></div>
@@ -202,6 +205,9 @@ pledgeButton.addEventListener("click", async () => {
             <p class="role">amountOfPledge : ${element.amountOfPledge}</p>
           </div>
   `;
+    });
+    rightSideContent.innerHTML = table;
   });
-  rightSideContent.innerHTML = table;
-});
+} else {
+  location.href = "sign-in.html";
+}
